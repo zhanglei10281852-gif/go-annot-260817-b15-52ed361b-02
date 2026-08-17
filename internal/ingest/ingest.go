@@ -128,7 +128,7 @@ func (in *Ingester) matchesFilter(rec models.Record) bool {
 	if !in.filter.From.IsZero() && rec.Timestamp.Before(in.filter.From) {
 		return false
 	}
-	if !in.filter.To.IsZero() && rec.Timestamp.After(in.filter.To) {
+	if !in.filter.To.IsZero() && !rec.Timestamp.Before(in.filter.To) {
 		return false
 	}
 	return true
